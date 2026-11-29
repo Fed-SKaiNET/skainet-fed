@@ -1,40 +1,39 @@
 [versions]
-agp = "8.12.3"
-jacksonDatabind = "2.20.1"
-jsonSchemaValidator = "2.0.0"
-jsonSchemaValidatorVersion = "0.5.3"
+agp = "9.5.3"
+jacksonDatabind = "2.23.0"
+jsonSchemaValidator = "3.0.9"
+jsonSchemaValidatorVersion = "0.5.5"
 junit = "4.13.2"
-kotlin = "2.3.21"
-kotlinxCoroutines = "1.10.2"
+kotlin = "2.4.21"
+kotlinxCoroutines = "1.11.0"
 android-minSdk = "24"
 android-compileSdk = "36"
-kotlinxSerializationJson = "1.9.0"
-ktorClientCore = "3.3.3"
+kotlinxSerializationJson = "1.13.0"
+ktorClientCore = "3.6.2"
 ktorClientPlugins = "3.1.1"
-logbackClassic = "1.5.27"
-kover = "0.9.3"
-binaryCompatibilityValidator = "0.18.1"
-ksp = "2.3.9"
-kotlinpoet = "2.2.0"
+logbackClassic = "1.6.8"
+kover = "0.9.11"
+binaryCompatibilityValidator = "0.18.2"
+ksp = "2.3.14"
+kotlinpoet = "2.4.0"
 kotlin-compile-testing = "1.6.0"
 asciidoctorj = "3.0.1"
-dokka = "2.1.0"
+dokka = "2.3.0"
 kotlinxCli = "0.3.6"
-kotlinxIo = "0.8.2"
+kotlinxIo = "0.9.3"
 pbandk = "0.16.0"
-kotest = "5.8.0"
-skainet = "0.34.0"
+kotest = "6.2.7"
+skainet = "0.65.0"
 
 
 [libraries]
 skainet-lang-core = { module = "sk.ainet.core:skainet-lang-core", version.ref = "skainet" }
 skainet-lang-models = { module = "sk.ainet.core:skainet-lang-models", version.ref = "skainet" }
-skainet-model-yolo = { module = "sk.ainet.core:skainet-model-yolo", version.ref = "skainet" }
 skainet-lang-kan = { module = "sk.ainet.core:skainet-lang-kan", version.ref = "skainet" }
 skainet-compile-core = { module = "sk.ainet.core:skainet-compile-core", version.ref = "skainet" }
 skainet-backend-cpu = { module = "sk.ainet.core:skainet-backend-cpu", version.ref = "skainet" }
 skainet-data-api = { module = "sk.ainet.core:skainet-data-api", version.ref = "skainet" }
-skainet-data-simple = { module = "sk.ainet.core:skainet-data-basic", version.ref = "skainet" }
+skainet-data-simple = { module = "sk.ainet.core:skainet-data-simple", version.ref = "skainet" }
 skainet-io-core = { module = "sk.ainet.core:skainet-io-core", version.ref = "skainet" }
 skainet-io-gguf = { module = "sk.ainet.core:skainet-io-gguf", version.ref = "skainet" }
 skainet-io-onnx = { module = "sk.ainet.core:skainet-io-onnx", version.ref = "skainet" }
@@ -85,11 +84,11 @@ kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest"
 
 
 [plugins]
-androidLibrary = { id = "com.android.library", version.ref = "agp" }
+androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 jetbrainsKotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version = "0.35.0" }
+vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidator" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

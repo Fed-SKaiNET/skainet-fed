@@ -1,10 +1,9 @@
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.androidKotlinMultiplatformLibrary)
     alias(libs.plugins.vanniktech.mavenPublish)
     alias(libs.plugins.kover)
     alias(libs.plugins.binary.compatibility.validator)
@@ -14,8 +13,13 @@ plugins {
 kotlin {
     explicitApi()
 
-    androidTarget {
-        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    android {
+        namespace = "sk.ainet.fed.core"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+
+        withHostTest {}
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }
@@ -42,7 +46,6 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.skainet.lang.core)
             implementation(libs.skainet.lang.models)
-            implementation(libs.skainet.model.yolo)
             implementation(libs.skainet.compile.core)
             implementation(libs.skainet.backend.cpu)
             implementation(libs.skainet.data.api)
@@ -55,18 +58,5 @@ kotlin {
 //            implementation(libs.kotest.assertions.core)
             //implementation(libs.kotest.property)
         }
-    }
-}
-
-android {
-    namespace = "sk.ainet.fed.core"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-
-    defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
     }
 }
